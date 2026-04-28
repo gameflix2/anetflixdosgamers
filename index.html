@@ -3,210 +3,138 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LIPE CENTER DETAIL</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<title>Acesso</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#000;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
-
-h1,h2{font-family:'Orbitron'}
-section{padding:60px 18px}
-
-/* HERO REELS */
-.hero{
- height:100vh;
- width:100%;
- overflow:hidden;
- position:relative;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-.reels{
- display:flex;
- height:100%;
- width:300vw;
- transition:.5s;
+body{
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: radial-gradient(circle at top, #141414 0%, #000 100%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+  padding:20px;
+  color:#fff;
+  overflow:hidden;
 }
 
-.reel{
- width:100vw;
- height:100vh;
- position:relative;
+body::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background: radial-gradient(circle, rgba(229,9,20,0.25), transparent 70%);
+  top:-100px;
+  left:-100px;
+  filter:blur(80px);
 }
 
-.reel iframe{
- width:100%;
- height:100%;
- border:none;
- object-fit:cover;
- filter:brightness(.6);
+body::after{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  background: radial-gradient(circle, rgba(255,0,80,0.2), transparent 70%);
+  bottom:-120px;
+  right:-120px;
+  filter:blur(100px);
 }
 
-/* TEXTO SOBRE VIDEO */
-.overlay{
- position:absolute;
- top:0;
- left:0;
- width:100%;
- height:100%;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
- z-index:2;
+.container{
+  position:relative;
+  background: rgba(20,20,20,0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius:16px;
+  padding:50px 35px;
+  max-width:420px;
+  width:100%;
+  text-align:center;
+
+  border:1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    0 0 40px rgba(0,0,0,0.8),
+    0 0 80px rgba(229,9,20,0.15);
+
+  animation:fadeIn 1s ease;
 }
 
-.overlay h1{
- font-size:32px;
- text-shadow:0 0 25px rgba(255,215,0,.8);
+h2{
+  font-size:26px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+
+p{
+  font-size:14px;
+  color:#b3b3b3;
+  line-height:1.6;
 }
 
 .btn{
- margin-top:20px;
- padding:16px 28px;
- border:none;
- border-radius:50px;
- background:linear-gradient(135deg,#FFD700,#ffae00);
- color:#000;
- font-weight:600;
- box-shadow:0 0 25px #FFD700;
+  background: linear-gradient(135deg, #e50914, #ff2a2a);
+  color:#fff;
+  border:none;
+  padding:16px;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:700;
+  width:100%;
+  cursor:pointer;
+  margin-top:25px;
+
+  transition: all 0.3s ease;
+  box-shadow:
+    0 0 15px rgba(229,9,20,0.6),
+    0 0 40px rgba(229,9,20,0.3);
 }
 
-/* INDICADOR */
-.dots{
- position:absolute;
- bottom:20px;
- left:50%;
- transform:translateX(-50%);
- display:flex;
- gap:8px;
+.btn:hover{
+  transform: scale(1.05);
+  box-shadow:
+    0 0 25px rgba(229,9,20,0.9),
+    0 0 60px rgba(229,9,20,0.5);
 }
 
-.dot{
- width:10px;
- height:10px;
- border-radius:50%;
- background:#fff3;
+.btn:active{
+  transform: scale(0.98);
 }
-.dot.active{background:#FFD700}
 
-/* RESTO */
-.video-box{border-radius:18px;overflow:hidden}
-.video-box iframe{width:100%;height:220px;border:none}
-
-.services{display:flex;flex-direction:column;gap:15px}
-.card{padding:22px;border-radius:18px;background:#111;border:1px solid rgba(255,215,0,.2)}
-
-.testimonial{margin-top:15px;padding:18px;border-radius:14px;background:rgba(255,255,255,.05)}
-
-.cta{padding:30px;border-radius:20px;background:#111;text-align:center}
-
-.whats{position:fixed;bottom:20px;right:20px;background:#FFD700;color:#000;padding:18px;border-radius:50%}
-
-@media(min-width:768px){
-.overlay h1{font-size:55px}
-.video-box iframe{height:400px}
-.services{flex-direction:row}
-.card{flex:1}
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform: translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0);
+  }
 }
 </style>
+
 </head>
 <body>
 
-<!-- HERO REELS -->
-<section class="hero">
+<div class="container">
+  <h2>Você não confirmou que está no Brasil</h2>
+  <p>Infelizmente você não permitiu. Não podemos liberar o acesso.</p>
 
-<div class="reels" id="reels">
-
-<div class="reel">
-<iframe src="https://www.youtube.com/embed/9JfFt3t7OfE?start=5&autoplay=1&mute=1&controls=0&loop=1&playlist=AZAtEk9MBvo"></iframe>
+  <button class="btn" onclick="voltar()">Voltar</button>
 </div>
- 
-<div class="reel">
-<iframe src="https://www.youtube.com/embed/DhGnceFJM6k?start=5&autoplay=1&mute=1&controls=0&loop=1&playlist=DhGnceFJM6k"></iframe>
-</div>
-
-<div class="reel">
-<iframe src="https://www.youtube.com/embed/Rd8yPKKgv48?start=5&autoplay=1&mute=1&controls=0&loop=1&playlist=KQbWsso5Vfo"></iframe>
-</div>
-
-</div>
-
-<div class="overlay">
-<h1>LIPE CENTER DETAIL</h1>
-<button class="btn" onclick="abrirWhats()">Agendar Agora</button>
-</div>
-
-<div class="dots">
-<div class="dot active"></div>
-<div class="dot"></div>
-<div class="dot"></div>
-</div>
-
-</section>
-
-<!-- RESTO IGUAL -->
-<section>
-<div class="video-box">
-<iframe src="https://www.youtube.com/embed/hvV74pM31o0?start=5&autoplay=1&mute=1&controls=0"></iframe>
-</div>
-</section>
-
-<section>
-<h2>Serviços</h2>
-<div class="services">
-<div class="card">Polimento Técnico</div>
-<div class="card">Vitrificação</div>
-<div class="card">Detalhamento</div>
-</div>
-</section>
-
-<section>
-<h2>Clientes</h2>
-<div class="testimonial">"Melhor estética que já fui"</div>
-<div class="testimonial">"Resultado absurdo"</div>
-</section>
-
-<section>
-<div class="cta">
-<h2>Agenda aberta</h2>
-<button class="btn" onclick="abrirWhats()">Chamar no WhatsApp</button>
-</div>
-</section>
-
-<div class="whats" onclick="abrirWhats()">💬</div>
 
 <script>
-function abrirWhats(){window.open('https://wa.me/5599999999999')}
+  // 🔥 COLOCA SEU LINK AQUI
+  const LINK_RETORNO = "https://gameflix2.github.io/SORTEIO-NO-PIX/";
 
-// REELS SWIPE
-let current=0
-const reels=document.getElementById('reels')
-const dots=document.querySelectorAll('.dot')
-
-let startX=0
-
-document.querySelector('.hero').addEventListener('touchstart',e=>{
- startX=e.touches[0].clientX
-})
-
-document.querySelector('.hero').addEventListener('touchend',e=>{
- let endX=e.changedTouches[0].clientX
-
- if(startX - endX > 50){
-  if(current<2) current++
- }
- if(endX - startX > 50){
-  if(current>0) current--
- }
-
- reels.style.transform=`translateX(-${current*100}vw)`
-
- dots.forEach(d=>d.classList.remove('active'))
- dots[current].classList.add('active')
-})
+  function voltar(){
+    window.location.href = LINK_RETORNO;
+  }
 </script>
 
 </body>
